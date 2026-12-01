@@ -56,11 +56,18 @@ the period is 2π√(ℓ/g). [15] The full and the linearized dynamics are relat
 m g ℓ |θ|³/6 on the error in the torque, and the difference of the variational gradients of the two
 actions is the difference of the torque and the linearized force. [16]
 
-The period of a libration of amplitude θ₀ is 4√(ℓ/g) K(sin²(θ₀/2)) {6}. This formula equals
-2π√(ℓ/g) at zero amplitude, tends to the small-angle period as the amplitude goes to zero, increases
-with the amplitude on [0, π), and is bounded below by the small-angle period and above by the
-small-angle period divided by cos(θ₀/2). [17] It is the period of the solution released from rest
-at amplitude θ₀, for amplitudes strictly between zero and the inverted position. [TODO]
+When the pendulum is released from rest at angle θ₀, the small-angle trajectory is
+θ(t) = θ₀ cos(√(g/ℓ) t). It starts at θ₀ with zero angular velocity, satisfies the linearized
+equation of motion, and is periodic with the small-angle period. [17]
+
+For a smooth solution of the full equation of motion released from rest at θ₀, energy conservation
+gives θ̇(t)² = (2g/ℓ)(cos θ(t) − cos θ₀) at every time. [18]
+
+The elliptic-integral period formula for a libration of amplitude θ₀ is 4√(ℓ/g) K(sin²(θ₀/2)) {6}.
+It equals 2π√(ℓ/g) at zero amplitude and tends to that period as the amplitude goes to zero. On
+[0, π) it increases with amplitude and lies between the small-angle period and the small-angle
+period divided by cos(θ₀/2). [19] This expression gives the period of the nonlinear motion released
+from rest at θ₀ for 0 < θ₀ < π. [TODO]
 
 ## Lean References
 
@@ -105,7 +112,12 @@ at amplitude θ₀, for amplitudes strictly between zero and the inverted positi
    `SimplePendulum.linearized_unique`, `SimplePendulum.smallAnglePeriod_eq`
 16. Physlib/ClassicalMechanics/Pendulum/SimplePendulum/SmallAngle.lean — `SimplePendulum.abs_torque_add_linear_le`,
    `SimplePendulum.gradLagrangian_sub_toHarmonicOscillator`
-17. Physlib/ClassicalMechanics/Pendulum/SimplePendulum/PeriodFormula.lean — `SimplePendulum.periodFormula`,
+17. Physlib/ClassicalMechanics/Pendulum/SimplePendulum/ReleasedFromRest.lean — `SimplePendulum.releasedFromRest`,
+   `SimplePendulum.releasedFromRest_at_zero`, `SimplePendulum.releasedFromRest_velocity_at_zero`,
+   `SimplePendulum.releasedFromRest_linearizedEquationOfMotion`, `SimplePendulum.releasedFromRest_periodic`
+18. Physlib/ClassicalMechanics/Pendulum/SimplePendulum/ReleasedFromRest.lean —
+   `SimplePendulum.sq_deriv_eq_of_isSolution_of_deriv_zero'`
+19. Physlib/ClassicalMechanics/Pendulum/SimplePendulum/PeriodFormula.lean — `SimplePendulum.periodFormula`,
    `SimplePendulum.periodFormula_neg`, `SimplePendulum.periodFormula_zero`,
    `SimplePendulum.continuousOn_periodFormula`,
    `SimplePendulum.continuousAt_periodFormula_zero`,
