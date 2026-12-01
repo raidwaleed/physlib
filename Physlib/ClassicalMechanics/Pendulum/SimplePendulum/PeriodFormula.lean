@@ -44,9 +44,10 @@ time, the quadrature of the energy first integral, the substitution, and their a
 of the uniqueness of solutions and the time-reversal symmetry of the equation of motion
 (formalized in the companion module `SimplePendulum/Solution.lean`) — is not yet carried out;
 the `TODO` after the definition lists the milestones. The pointwise energy first integral itself,
-`θ̇² = (2g/ℓ)(cos θ - cos θ₀)`, is now proved in the companion module
-`SimplePendulum/ReleasedFromRest.lean`; turning it into the quarter period as a definite integral
-remains open, along with the rest of the milestones below. Until then
+`θ̇² = (2g/ℓ)(cos θ - cos θ₀)`, is proved in the companion module
+`SimplePendulum/ReleasedFromRest.lean`. That module also proves that a smooth solution
+defined for all time descends strictly to a first bottom crossing in finite time.
+Expressing the time of descent as a definite integral remains open. Until then
 `periodFormula` is a definition, and the statements about it are statements about the elliptic
 integral.
 
@@ -140,16 +141,14 @@ noncomputable def periodFormula (θ₀ : ℝ) : ℝ :=
 TODO "Prove that `periodFormula θ₀` is the period of the motion of the simple pendulum released
   from rest at the amplitude `θ₀`, for `0 < θ₀ < π`. Milestones 1–2 — the uniqueness of the
   smooth solutions of the equation of motion with given initial data, and the time-reversal
-  symmetry of the equation of motion, so that the motion released from rest is even in time and
-  its period is four times the time of descent to the bottom — are formalized in a companion
-  module, `SimplePendulum/Solution.lean` (`SimplePendulum.equationOfMotion_unique`,
-  `SimplePendulum.releasedFromRest_even`). The pointwise half of milestone 4, the energy first
-  integral `θ̇² = (2g/ℓ)(cos θ - cos θ₀)`, is formalized in a further companion module,
-  `SimplePendulum/ReleasedFromRest.lean`
-  (`SimplePendulum.sq_deriv_eq_of_isSolution_of_deriv_zero'`); remaining:
-  (3) the quarter period as the first hitting time of `θ = 0` by the motion released from rest,
-  which needs the monotonicity of the descent from `θ₀` to `0` — not yet formalized — as an
-  input;
+  symmetry that makes the motion released from rest even in time — are formalized in
+  `SimplePendulum/Solution.lean` (`SimplePendulum.equationOfMotion_unique`,
+  `SimplePendulum.releasedFromRest_even`). The companion module
+  `SimplePendulum/ReleasedFromRest.lean` proves the first bottom crossing and strict descent
+  (`SimplePendulum.exists_first_zero_of_isSolution_of_deriv_zero`) and the pointwise energy first
+  integral `θ̇² = (2g/ℓ)(cos θ - cos θ₀)`
+  (`SimplePendulum.sq_deriv_eq_of_isSolution_of_deriv_zero'`).
+  (3) show that the first hitting time of `θ = 0` is one quarter of the period;
   (4) turning the pointwise energy first integral above into the quarter period as a definite
   integral, `√(ℓ/(2g)) ∫ θ in 0..θ₀, (cos θ - cos θ₀)^(-1/2)`, by a change of variables from time
   to the angle along the (monotonic) descent;
